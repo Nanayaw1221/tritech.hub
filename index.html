@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Tritech Hub - Complete Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F5F7FB;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Login Page */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #1A1A1A 0%, #2A2A2A 100%);
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 32px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1A1A1A;
+            margin-bottom: 8px;
+        }
+
+        .logo span {
+            color: #FFD700;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+            font-size: 0.85rem;
+        }
+
+        .input-group-custom {
+            border: 1px solid #E0E0E0;
+            border-radius: 12px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+        }
+
+        .input-group-custom:focus-within {
+            border-color: #FFD700;
+            box-shadow: 0 0 0 3px rgba(255,215,0,0.1);
+        }
+
+        .input-group-custom i {
+            color: #999;
+        }
+
+        .input-group-custom input {
+            border: none;
+            background: transparent;
+            padding: 12px 8px;
+            font-size: 0.9rem;
+            width: 100%;
+            outline: none;
+        }
+
+        .btn-login {
+            background: #FFD700;
+            color: #1A1A1A;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-login:hover {
+            background: #e6c200;
+            transform: translateY(-1px);
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c00;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        /* Dashboard Common */
+        .navbar {
+            background: white !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 12px 16px;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #1A1A1A !important;
+        }
+
+        .navbar-brand span {
+            color: #FFD700;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .logout-btn:hover {
+            color: #dc3545;
+        }
+
+        .welcome-section {
+            padding: 20px 16px 0 16px;
+        }
+
+        .welcome-section h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1A1A1A;
+            margin-bottom: 4px;
+        }
+
+        .welcome-section p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .stats-container {
+            padding: 20px 16px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #EEF2F6;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            background: #FFF8E7;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .stat-icon i {
+            font-size: 1.5rem;
+            color: #FFD700;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1A1A1A;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .menu-container {
+            padding: 0 16px;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1A1A1A;
+            margin-bottom: 16px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #EEF2F6;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-3px);
+            border-color: #FFD700;
+        }
+
+        .menu-card i {
+            font-size: 1.6rem;
+            color: #FFD700;
+            margin-bottom: 8px;
+        }
+
+        .menu-card h3 {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1A1A1A;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+            font-size: 0.7rem;
+            border-top: 1px solid #EEF2F6;
+        }
+
+        /* Dashboard Container */
+        .dashboard-container {
+            display: none;
+        }
+
+        .dashboard-container.active {
+            display: block;
+        }
+
+        /* Phone Card for Customer */
+        .phone-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            margin: 16px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .phone-icon {
+            font-size: 3rem;
+            color: #FFD700;
+            margin-bottom: 12px;
+        }
+
+        .balance-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1A1A1A;
+        }
+
+        .btn-pay {
+            background: #FFD700;
+            color: #1A1A1A;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 16px;
+        }
+
+        .payment-item {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+            border: 1px solid #EEF2F6;
+        }
+
+        .status-good {
+            background: #E8F5E9;
+            color: #4CAF50;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+        }
+
+        .data-table {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 16px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #FFD700;
+            color: #1A1A1A;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .btn-add {
+            background: #1A1A1A;
+            color: #FFD700;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 10px;
+            margin: 16px;
+        }
+
+        @media (max-width: 480px) {
+            .stat-value { font-size: 1.5rem; }
+            .menu-card { padding: 12px 6px; }
+            .menu-card i { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Login Page -->
+<div id="loginPage" class="login-container">
+    <div class="login-card">
+        <div class="logo">
+            <h1>🏪 Tritech <span>Hub</span></h1>
+            <p>Login to your dashboard</p>
+        </div>
+        <div id="loginError" class="error-message"></div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Email Address</label>
+                <div class="input-group-custom">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <div class="input-group-custom">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+        <div class="text-center mt-3">
+            <small class="text-muted">Customers: Use your phone number as password</small>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== ADMIN DASHBOARD ==================== -->
+<div id="adminDashboard" class="dashboard-container">
+    <nav class="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand">🏪 Tritech <span>Hub</span> | Admin</a>
+            <div class="user-info">
+                <span class="user-name" id="adminName">Admin</span>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+    </nav>
+    <div class="welcome-section">
+        <h1>Welcome back, Admin! 👋</h1>
+        <p>Manage your Tritech Hub business</p>
+    </div>
+    <div class="stats-container">
+        <div class="row g-3">
+            <div class="col-6 col-md-3"><div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-value" id="adminTotalCustomers">0</div><div class="stat-label">Customers</div></div></div>
+            <div class="col-6 col-md-3"><div class="stat-card"><div class="stat-icon"><i class="fas fa-user-tie"></i></div><div class="stat-value" id="adminTotalStaff">0</div><div class="stat-label">Staff</div></div></div>
+            <div class="col-6 col-md-3"><div class="stat-card"><div class="stat-icon"><i class="fas fa-mobile-alt"></i></div><div class="stat-value" id="adminTotalDevices">0</div><div class="stat-label">Devices</div></div></div>
+            <div class="col-6 col-md-3"><div class="stat-card"><div class="stat-icon"><i class="fas fa-cedi-sign"></i></div><div class="stat-value" id="adminTotalRevenue">0</div><div class="stat-label">Revenue (GHS)</div></div></div>
+        </div>
+    </div>
+    <div class="menu-container">
+        <div class="section-title">Quick Access</div>
+        <div class="menu-grid">
+            <div class="menu-card" onclick="showAdminSection('customers')"><i class="fas fa-users"></i><h3>CUSTOMERS</h3></div>
+            <div class="menu-card" onclick="showAdminSection('staff')"><i class="fas fa-user-tie"></i><h3>STAFF</h3></div>
+            <div class="menu-card" onclick="showAdminSection('devices')"><i class="fas fa-mobile-alt"></i><h3>DEVICES</h3></div>
+            <div class="menu-card" onclick="showAdminSection('transactions')"><i class="fas fa-credit-card"></i><h3>TRANSACTIONS</h3></div>
+            <div class="menu-card" onclick="showAdminSection('reports')"><i class="fas fa-chart-line"></i><h3>REPORTS</h3></div>
+            <div class="menu-card" onclick="showAdminSection('settings')"><i class="fas fa-cog"></i><h3>SETTINGS</h3></div>
+        </div>
+    </div>
+    <div id="adminSections"></div>
+    <div class="footer"><i class="far fa-copyright"></i> 2026 Tritech Hub</div>
+</div>
+
+<!-- ==================== STAFF DASHBOARD ==================== -->
+<div id="staffDashboard" class="dashboard-container">
+    <nav class="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand">🏪 Tritech <span>Hub</span> | Staff</a>
+            <div class="user-info">
+                <span class="user-name" id="staffName">Staff</span>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+    </nav>
+    <div class="welcome-section">
+        <h1>Hello, <span id="staffWelcomeName">Staff</span>! 👋</h1>
+        <p>Manage your customers and payments</p>
+    </div>
+    <div class="stats-container">
+        <div class="row g-3">
+            <div class="col-6"><div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-value" id="staffCustomerCount">0</div><div class="stat-label">My Customers</div></div></div>
+            <div class="col-6"><div class="stat-card"><div class="stat-icon"><i class="fas fa-credit-card"></i></div><div class="stat-value" id="staffPaymentCount">0</div><div class="stat-label">Payments</div></div></div>
+        </div>
+    </div>
+    <div class="menu-container">
+        <div class="menu-grid">
+            <div class="menu-card" onclick="showStaffSection('register')"><i class="fas fa-user-plus"></i><h3>Register Customer</h3></div>
+            <div class="menu-card" onclick="showStaffSection('customers')"><i class="fas fa-users"></i><h3>My Customers</h3></div>
+            <div class="menu-card" onclick="showStaffSection('payments')"><i class="fas fa-money-bill-wave"></i><h3>Record Payment</h3></div>
+        </div>
+    </div>
+    <div id="staffSections"></div>
+    <div class="footer"><i class="far fa-copyright"></i> 2026 Tritech Hub</div>
+</div>
+
+<!-- ==================== CUSTOMER DASHBOARD ==================== -->
+<div id="customerDashboard" class="dashboard-container">
+    <nav class="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand">🏪 Tritech <span>Hub</span></a>
+            <div class="user-info">
+                <span class="user-name" id="customerName">Customer</span>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+    </nav>
+    <div class="welcome-section">
+        <h1>Hello, <span id="customerWelcomeName">Customer</span>! 👋</h1>
+        <p>Your iPhone installment dashboard</p>
+    </div>
+    <div id="customerContent"></div>
+    <div class="footer"><i class="far fa-copyright"></i> 2026 Tritech Hub</div>
+</div>
+
+<script>
+    // ==================== DATA ====================
+    let customers = [
+        { id: 1, name: "John Mensah", email: "john@test.com", phone: "0241234567", occupation: "Engineer", region: "Greater Accra", devices: 1, staffId: 1 },
+        { id: 2, name: "Ama Serwaa", email: "ama@test.com", phone: "0241234568", occupation: "Teacher", region: "Ashanti", devices: 1, staffId: 1 }
+    ];
+
+    let staffList = [
+        { id: 1, name: "John Staff", email: "staff@tritech.com", password: "staff123", phone: "0241111111" }
+    ];
+
+    let devices = [
+        { id: 1, model: "iPhone 15 Pro", price: 14000, serial: "SN100001", status: "available", lock: "unlocked" },
+        { id: 2, model: "iPhone 15 Pro Max", price: 16000, serial: "SN100002", status: "available", lock: "unlocked" },
+        { id: 3, model: "iPhone 16", price: 18000, serial: "SN100003", status: "sold", lock: "locked" }
+    ];
+
+    let installmentPlans = [
+        { id: 1, customerId: 1, deviceModel: "iPhone 15 Pro", price: 14000, downPayment: 4000, remaining: 10000, installment: 1667, frequency: "monthly", paymentsMade: 2, totalPayments: 6, nextDue: "2026-06-15", status: "active", lockStatus: "locked" },
+        { id: 2, customerId: 2, deviceModel: "iPhone 16", price: 18000, downPayment: 5000, remaining: 13000, installment: 2167, frequency: "monthly", paymentsMade: 1, totalPayments: 6, nextDue: "2026-06-20", status: "active", lockStatus: "locked" }
+    ];
+
+    let payments = [
+        { id: 1, customerId: 1, amount: 1667, method: "Mobile Money", date: "2026-05-15", status: "approved", staffId: 1 },
+        { id: 2, customerId: 1, amount: 1667, method: "Cash", date: "2026-04-15", status: "approved", staffId: 1 },
+        { id: 3, customerId: 2, amount: 2167, method: "Mobile Money", date: "2026-05-10", status: "approved", staffId: 1 }
+    ];
+
+    let currentUser = null;
+
+    // ==================== AUTHENTICATION ====================
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+
+        // Check Admin
+        if (email === 'admin@tritech.com' && password === 'admin123') {
+            currentUser = { role: 'admin', name: 'Admin', email: email };
+            showDashboard('admin');
+            return;
+        }
+
+        // Check Staff
+        const staff = staffList.find(s => s.email === email && s.password === password);
+        if (staff) {
+            currentUser = { role: 'staff', id: staff.id, name: staff.name, email: email };
+            showDashboard('staff');
+            return;
+        }
+
+        // Check Customer
+        const customer = customers.find(c => c.email === email && c.phone === password);
+        if (customer) {
+            currentUser = { role: 'customer', id: customer.id, name: customer.name, email: email, phone: customer.phone };
+            showDashboard('customer');
+            return;
+        }
+
+        document.getElementById('loginError').innerText = 'Invalid credentials. Please try again.';
+        document.getElementById('loginError').style.display = 'block';
+    });
+
+    function showDashboard(role) {
+        document.getElementById('loginPage').style.display = 'none';
+        document.querySelectorAll('.dashboard-container').forEach(el => el.classList.remove('active'));
+        
+        if (role === 'admin') {
+            document.getElementById('adminDashboard').classList.add('active');
+            updateAdminDashboard();
+        } else if (role === 'staff') {
+            document.getElementById('staffDashboard').classList.add('active');
+            document.getElementById('staffName').innerText = currentUser.name;
+            document.getElementById('staffWelcomeName').innerText = currentUser.name;
+            updateStaffDashboard();
+        } else if (role === 'customer') {
+            document.getElementById('customerDashboard').classList.add('active');
+            document.getElementById('customerName').innerText = currentUser.name;
+            document.getElementById('customerWelcomeName').innerText = currentUser.name;
+            updateCustomerDashboard();
+        }
+    }
+
+    function logout() {
+        currentUser = null;
+        document.getElementById('loginPage').style.display = 'flex';
+        document.querySelectorAll('.dashboard-container').forEach(el => el.classList.remove('active'));
+        document.getElementById('loginEmail').value = '';
+        document.getElementById('loginPassword').value = '';
+        document.getElementById('loginError').style.display = 'none';
+    }
+
+    // ==================== ADMIN FUNCTIONS ====================
+    function updateAdminDashboard() {
+        const totalCustomers = customers.length;
+        const totalStaff = staffList.length;
+        const totalDevices = devices.length;
+        const totalRevenue = payments.reduce((sum, p) => sum + p.amount, 0);
+        
+        document.getElementById('adminTotalCustomers').innerText = totalCustomers;
+        document.getElementById('adminTotalStaff').innerText = totalStaff;
+        document.getElementById('adminTotalDevices').innerText = totalDevices;
+        document.getElementById('adminTotalRevenue').innerText = totalRevenue.toLocaleString();
+    }
+
+    function showAdminSection(section) {
+        const container = document.getElementById('adminSections');
+        if (section === 'customers') {
+            let html = '<div class="data-table"><h5>All Customers</h5><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Occupation</th><th>Region</th></tr></thead><tbody>';
+            customers.forEach(c => { html += `<tr><td>${c.id}</td><td>${c.name}</td><td>${c.email}</td><td>${c.phone}</td><td>${c.occupation}</td><td>${c.region}</td></tr>`; });
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        } else if (section === 'staff') {
+            let html = '<button class="btn-add" onclick="addStaff()"><i class="fas fa-plus"></i> Add Staff</button><div class="data-table"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th></tr></thead><tbody>';
+            staffList.forEach(s => { html += `<tr><td>${s.id}</td><td>${s.name}</td><td>${s.email}</td><td>${s.phone}</td></tr>`; });
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        } else if (section === 'devices') {
+            let html = '<button class="btn-add" onclick="addDevice()"><i class="fas fa-plus"></i> Add Device</button><div class="data-table"><table><thead><tr><th>ID</th><th>Model</th><th>Price (GHS)</th><th>Serial</th><th>Status</th><th>Lock</th></tr></thead><tbody>';
+            devices.forEach(d => { html += `<tr><td>${d.id}</td><td>${d.model}</td><td>${d.price.toLocaleString()}</td><td>${d.serial}</td><td>${d.status}</td><td>${d.lock}</td></tr>`; });
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        } else if (section === 'transactions') {
+            let html = '<div class="data-table"><h5>All Transactions</h5><table><thead><tr><th>ID</th><th>Customer</th><th>Amount</th><th>Method</th><th>Date</th></tr></thead><tbody>';
+            payments.forEach(p => { 
+                const customer = customers.find(c => c.id === p.customerId);
+                html += `<tr><td>${p.id}</td><td>${customer ? customer.name : 'N/A'}</td><td>GHS ${p.amount.toLocaleString()}</td><td>${p.method}</td><td>${p.date}</td></tr>`;
+            });
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        } else if (section === 'reports') {
+            const total = payments.reduce((sum, p) => sum + p.amount, 0);
+            html = `<div class="data-table"><h5>Business Analytics</h5><div class="row mt-3"><div class="col-6"><div class="stat-card"><div class="stat-value">${customers.length}</div><div>Total Customers</div></div></div><div class="col-6"><div class="stat-card"><div class="stat-value">GHS ${total.toLocaleString()}</div><div>Total Revenue</div></div></div></div></div>`;
+            container.innerHTML = html;
+        } else {
+            container.innerHTML = '<div class="data-table"><div class="alert alert-info">Settings panel coming soon. Configure Paystack API, SMS Gateway, and SimpleMDM credentials here.</div></div>';
+        }
+    }
+
+    function addStaff() {
+        let name = prompt("Enter staff name:");
+        if (!name) return;
+        let email = prompt("Enter staff email:");
+        if (!email) return;
+        let phone = prompt("Enter staff phone:");
+        if (!phone) return;
+        let password = prompt("Enter staff password:");
+        if (!password) return;
+        
+        let newId = staffList.length + 1;
+        staffList.push({ id: newId, name: name, email: email, password: password, phone: phone });
+        updateAdminDashboard();
+        showAdminSection('staff');
+        alert("Staff added! They can login with email: " + email);
+    }
+
+    function addDevice() {
+        let model = prompt("Enter iPhone model:");
+        if (!model) return;
+        let price = parseFloat(prompt("Enter price (GHS):"));
+        if (!price) return;
+        let serial = prompt("Enter serial number:");
+        if (!serial) return;
+        
+        let newId = devices.length + 1;
+        devices.push({ id: newId, model: model, price: price, serial: serial, status: "available", lock: "unlocked" });
+        updateAdminDashboard();
+        showAdminSection('devices');
+        alert("Device added successfully!");
+    }
+
+    // ==================== STAFF FUNCTIONS ====================
+    function updateStaffDashboard() {
+        const myCustomers = customers.filter(c => c.staffId === currentUser.id);
+        const myPayments = payments.filter(p => p.staffId === currentUser.id);
+        document.getElementById('staffCustomerCount').innerText = myCustomers.length;
+        document.getElementById('staffPaymentCount').innerText = myPayments.length;
+    }
+
+    function showStaffSection(section) {
+        const container = document.getElementById('staffSections');
+        if (section === 'register') {
+            let modelsHtml = '';
+            devices.filter(d => d.status === 'available').forEach(d => {
+                modelsHtml += `<option value="${d.model}" data-price="${d.price}">${d.model} - GHS ${d.price.toLocaleString()}</option>`;
+            });
+            container.innerHTML = `
+                <div class="data-table">
+                    <h5>Register New Customer</h5>
+                    <form id="registerForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-2"><input type="text" id="regName" class="form-control" placeholder="Full Name" required></div>
+                            <div class="col-md-6 mb-2"><input type="email" id="regEmail" class="form-control" placeholder="Email" required></div>
+                            <div class="col-md-6 mb-2"><input type="text" id="regPhone" class="form-control" placeholder="Phone (password)" required></div>
+                            <div class="col-md-6 mb-2"><input type="text" id="regOccupation" class="form-control" placeholder="Occupation" required></div>
+                            <div class="col-md-6 mb-2"><input type="number" id="regIncome" class="form-control" placeholder="Monthly Income (GHS)" required></div>
+                            <div class="col-md-6 mb-2"><select id="regRegion" class="form-control"><option>Greater Accra</option><option>Ashanti</option><option>Western</option><option>Eastern</option></select></div>
+                            <div class="col-md-6 mb-2"><select id="regModel" class="form-control" onchange="updatePrice()">${modelsHtml}</select></div>
+                            <div class="col-md-6 mb-2"><input type="number" id="regDownPayment" class="form-control" placeholder="Down Payment (GHS)" onchange="calculateInstallment()"></div>
+                            <div class="col-md-6 mb-2"><select id="regFrequency" class="form-control" onchange="calculateInstallment()"><option value="monthly">Monthly (6 payments)</option><option value="weekly">Weekly (26 payments)</option><option value="daily">Daily (180 payments)</option></select></div>
+                            <div class="col-md-6 mb-2"><input type="text" id="regGuarantor" class="form-control" placeholder="Guarantor Name" required></div>
+                            <div class="col-md-6 mb-2"><input type="text" id="regGuarantorPhone" class="form-control" placeholder="Guarantor Phone" required></div>
+                        </div>
+                        <div id="installmentPreview" class="mt-3 p-3" style="background:#FFF8E7; border-radius:12px;"></div>
+                        <button type="submit" class="btn-add mt-3">Register Customer</button>
+                    </form>
+                </div>
+            `;
+            document.getElementById('registerForm').addEventListener('submit', registerCustomer);
+        } else if (section === 'customers') {
+            const myCustomers = customers.filter(c => c.staffId === currentUser.id);
+            let html = '<div class="data-table"><h5>My Customers</h5><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Device</th><th>Balance</th></tr></thead><tbody>';
+            myCustomers.forEach(c => {
+                const plan = installmentPlans.find(p => p.customerId === c.id);
+                html += `<tr><td>${c.name}</td><td>${c.email}</td><td>${c.phone}</td><td>${plan ? plan.deviceModel : 'N/A'}</td><td>GHS ${plan ? plan.remaining.toLocaleString() : '0'}</td></tr>`;
+            });
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        } else if (section === 'payments') {
+            let customersHtml = '<select id="paymentCustomer" class="form-control mb-2"><option value="">Select Customer</option>';
+            customers.filter(c => c.staffId === currentUser.id).forEach(c => {
+                customersHtml += `<option value="${c.id}">${c.name} - ${c.phone}</option>`;
+            });
+            customersHtml += '</select>';
+            container.innerHTML = `
+                <div class="data-table">
+                    <h5>Record Payment</h5>
+                    ${customersHtml}
+                    <input type="number" id="paymentAmount" class="form-control mb-2" placeholder="Amount (GHS)">
+                    <select id="paymentMethod" class="form-control mb-2"><option value="Cash">Cash</option><option value="Mobile Money">Mobile Money</option><option value="Card">Card</option></select>
+                    <button class="btn-add" onclick="recordPayment()">Record Payment</button>
+                </div>
+            `;
+        }
+    }
+
+    window.updatePrice = function() {
+        const select = document.getElementById('regModel');
+        const selected = select.options[select.selectedIndex];
+        const price = selected.getAttribute('data-price');
+        if (price) calculateInstallment();
+    }
+
+    window.calculateInstallment = function() {
+        const select = document.getElementById('regModel');
+        const selected = select.options[select.selectedIndex];
+        const price = parseFloat(selected.getAttribute('data-price')) || 0;
+        const downPayment = parseFloat(document.getElementById('regDownPayment').value) || 0;
+        const frequency = document.getElementById('regFrequency').value;
+        
+        let remaining = price - downPayment;
+        let payments = frequency === 'monthly' ? 6 : (frequency === 'weekly' ? 26 : 180);
+        let installment = remaining / payments;
+        
+        const preview = document.getElementById('installmentPreview');
+        if (price > 0 && downPayment > 0) {
+            preview.innerHTML = `<strong>Installment Preview:</strong><br>Phone Price: GHS ${price.toLocaleString()}<br>Down Payment: GHS ${downPayment.toLocaleString()}<br>Remaining: GHS ${remaining.toLocaleString()}<br>${payments} payments of GHS ${installment.toFixed(2)} each`;
+        } else {
+            preview.innerHTML = '';
+        }
+    }
+
+    window.registerCustomer = function(e) {
+        e.preventDefault();
+        const name = document.getElementById('regName').value;
+        const email = document.getElementById('regEmail').value;
+        const phone = document.getElementById('regPhone').value;
+        const occupation = document.getElementById('regOccupation').value;
+        const income = document.getElementById('regIncome').value;
+        const region = document.getElementById('regRegion').value;
+        const modelSelect = document.getElementById('regModel');
+        const model = modelSelect.options[modelSelect.selectedIndex]?.text.split(' -')[0];
+        const price = parseFloat(modelSelect.options[modelSelect.selectedIndex]?.getAttribute('data-price')) || 0;
+        const downPayment = parseFloat(document.getElementById('regDownPayment').value) || 0;
+        const frequency = document.getElementById('regFrequency').value;
+        const guarantor = document.getElementById('regGuarantor').value;
+        const guarantorPhone = document.getElementById('regGuarantorPhone').value;
+
+        const newId = customers.length + 1;
+        customers.push({ id: newId, name: name, email: email, phone: phone, occupation: occupation, income: income, region: region, devices: 1, staffId: currentUser.id });
+        
+        const remaining = price - downPayment;
+        const totalPayments = frequency === 'monthly' ? 6 : (frequency === 'weekly' ? 26 : 180);
+        const installmentAmount = remaining / totalPayments;
+        
+        installmentPlans.push({ id: installmentPlans.length + 1, customerId: newId, deviceModel: model, price: price, downPayment: downPayment, remaining: remaining, installment: installmentAmount, frequency: frequency, paymentsMade: 0, totalPayments: totalPayments, nextDue: new Date().toISOString().split('T')[0], status: 'active', lockStatus: 'locked' });
+        
+        updateStaffDashboard();
+        alert(`Customer ${name} registered! They can login with email: ${email} and password: ${phone}`);
+        showStaffSection('customers');
+    }
+
+    window.recordPayment = function() {
+        const customerId = parseInt(document.getElementById('paymentCustomer').value);
+        const amount = parseFloat(document.getElementById('paymentAmount').value);
+        const method = document.getElementById('paymentMethod').value;
+        
+        if (!customerId || !amount) { alert("Select customer and enter amount"); return; }
+        
+        const plan = installmentPlans.find(p => p.customerId === customerId && p.status === 'active');
+        if (!plan) { alert("No active plan for this customer"); return; }
+        
+        const newPayment = { id: payments.length + 1, customerId: customerId, amount: amount, method: method, date: new Date().toISOString().split('T')[0], status: 'approved', staffId: currentUser.id };
+        payments.push(newPayment);
+        
+        plan.paymentsMade++;
+        plan.remaining -= amount;
+        if (plan.remaining <= 0) { plan.status = 'completed'; plan.lockStatus = 'unlocked'; }
+        
+        updateStaffDashboard();
+        alert(`Payment of GHS ${amount} recorded! Remaining balance: GHS ${plan.remaining.toFixed(2)}`);
+        showStaffSection('payments');
+    }
+
+    // ==================== CUSTOMER FUNCTIONS ====================
+    function updateCustomerDashboard() {
+        const plan = installmentPlans.find(p => p.customerId === currentUser.id);
+        const customerPayments = payments.filter(p => p.customerId === currentUser.id);
+        
+        if (plan) {
+            const progress = (plan.paymentsMade / plan.totalPayments) * 100;
+            let html = `
+                <div class="phone-card">
+                    <div class="phone-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h5>${plan.deviceModel}</h5>
+                    <div class="balance-amount">GHS ${plan.remaining.toLocaleString()}</div>
+                    <div class="text-muted small">Remaining Balance</div>
+                    <div class="mt-3"><div class="progress" style="height:6px"><div class="progress-bar bg-warning" style="width:${progress}%"></div></div><small>${plan.paymentsMade} of ${plan.totalPayments} payments</small></div>
+                    <div class="mt-3"><span class="status-good"><i class="fas ${plan.lockStatus === 'locked' ? 'fa-lock' : 'fa-unlock-alt'}"></i> Device ${plan.lockStatus === 'locked' ? 'Locked' : 'Unlocked'}</span></div>
+                    <button class="btn-pay" onclick="makePayment()"><i class="fas fa-credit-card"></i> Make Payment</button>
+                </div>
+                <div class="data-table"><h5>Payment History</h5><table class="table"><thead><tr><th>Amount</th><th>Method</th><th>Date</th></tr></thead><tbody>
+            `;
+            customerPayments.forEach(p => { html += `<tr><td>GHS ${p.amount.toLocaleString()}</td><td>${p.method}</td><td>${p.date}</td></tr>`; });
+            html += `</tbody></table></div>`;
+            document.getElementById('customerContent').innerHTML = html;
+        } else {
+            document.getElementById('customerContent').innerHTML = '<div class="phone-card"><i class="fas fa-info-circle fa-3x" style="color:#ccc"></i><p class="mt-3">No active installment plan found. Please contact our staff.</p></div>';
+        }
+    }
+
+    window.makePayment = function() {
+        alert("Online payment coming soon! Please visit our office or use mobile money transfer to our official number.\n\nMTN: 024XXXXXXX\nVodafone: 024XXXXXXX");
+    }
+</script>
+</body>
+</html>
